@@ -1,0 +1,20 @@
+# Build outputs
+bin/
+obj/
+out/
+publish/
+*.user
+*.suo
+
+# IDE
+.vs/
+.vscode/
+*.ide/
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Local artifacts
+*.zip
+release-assets/
