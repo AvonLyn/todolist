@@ -1,0 +1,129 @@
+﻿<UserControl x:Class="Todolist.Views.CalendarView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:Todolist.Converters">
+    <UserControl.Resources>
+        <c:DateFormatConverter x:Key="DateFmt"/>
+        <c:CategoryBrushConverter x:Key="CatBrush"/>
+        <c:BoolToVisibilityConverter x:Key="B2V"/>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 月份导航 -->
+        <DockPanel Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                <Button Style="{StaticResource GhostButton}" Content="‹" FontSize="16"
+                        Command="{Binding PrevMonthCommand}" ToolTip="上个月"/>
+                <TextBlock VerticalAlignment="Center" FontSize="18" FontWeight="Bold" Margin="6,0"
+                           Text="{Binding CurrentMonth, Converter={StaticResource DateFmt}, ConverterParameter='yyyy年M月'}"/>
+                <Button Style="{StaticResource GhostButton}" Content="›" FontSize="16"
+                        Command="{Binding NextMonthCommand}" ToolTip="下个月"/>
+                <Button Style="{StaticResource GhostButton}" Content="回到本月"
+                        Command="{Binding GoThisMonthCommand}" Margin="8,0,0,0"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- 星期表头 -->
+        <Grid Grid.Row="1" Margin="0,0,0,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/>
+                <ColumnDefinition/><ColumnDefinition/><ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="一" TextAlignment="Center" FontWeight="SemiBold" Foreground="{StaticResource TextSoftBrush}"/>
+            <TextBlock Grid.Column="1" Text="二" TextAlignment="Center" FontWeight="SemiBold" Foreground="{StaticResource TextSoftBrush}"/>
+            <TextBlock Grid.Column="2" Text="三" TextAlignment="Center" FontWeight="SemiBold" Foreground="{StaticResource TextSoftBrush}"/>
+            <TextBlock Grid.Column="3" Text="四" TextAlignment="Center" FontWeight="SemiBold" Foreground="{StaticResource TextSoftBrush}"/>
+            <TextBlock Grid.Column="4" Text="五" TextAlignment="Center" FontWeight="SemiBold" Foreground="{StaticResource TextSoftBrush}"/>
+            <TextBlock Grid.Column="5" Text="六" TextAlignment="Center" FontWeight="SemiBold" Foreground="{StaticResource PinkBrush}"/>
+            <TextBlock Grid.Column="6" Text="日" TextAlignment="Center" FontWeight="SemiBold" Foreground="{StaticResource PinkBrush}"/>
+        </Grid>
+
+        <!-- 日期格子 7x6 -->
+        <ItemsControl Grid.Row="2" ItemsSource="{Binding MonthDays}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Columns="7" Rows="6"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Button Margin="2" Cursor="Hand"
+                            Command="{Binding DataContext.OpenDayCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            CommandParameter="{Binding}" ToolTip="查看这一天">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="bd" CornerRadius="10" Padding="6,4"
+                                        Background="#FFFFFF" BorderThickness="1.5"
+                                        BorderBrush="Transparent">
+                                    <ContentPresenter/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource PinkSoftBrush}"/>
+                                    </Trigger>
+                                    <DataTrigger Binding="{Binding IsToday}" Value="True">
+                                        <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource PinkBrush}"/>
+                                        <Setter TargetName="bd" Property="Background" Value="{StaticResource PinkBgBrush}"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsCurrentMonth}" Value="False">
+                                        <Setter TargetName="bd" Property="Opacity" Value="0.4"/>
+                                    </DataTrigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+
+                        <StackPanel>
+                            <Grid>
+                                <TextBlock x:Name="dayNum" Text="{Binding Date.Day}" FontSize="12"
+                                           FontWeight="SemiBold" HorizontalAlignment="Left"/>
+                            </Grid>
+                            <ItemsControl ItemsSource="{Binding Previews}" Margin="0,3,0,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <DockPanel Margin="0,1">
+                                            <Ellipse DockPanel.Dock="Left" Width="6" Height="6" Margin="0,0,4,0"
+                                                     VerticalAlignment="Center"
+                                                     Fill="{Binding Category, Converter={StaticResource CatBrush}}"/>
+                                            <TextBlock Text="{Binding Title}" FontSize="10"
+                                                       Foreground="{StaticResource TextSoftBrush}"
+                                                       TextTrimming="CharacterEllipsis">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Completed}" Value="True">
+                                                                <Setter Property="TextDecorations" Value="Strikethrough"/>
+                                                                <Setter Property="Opacity" Value="0.55"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock FontSize="10" Foreground="{StaticResource PinkDeepBrush}"
+                                       Visibility="{Binding ExtraCount, Converter={StaticResource B2V}}"
+                                       Text="{Binding ExtraCount, StringFormat='+{0}'}"/>
+                        </StackPanel>
+                    </Button>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+            <ItemsControl.Style>
+                <Style TargetType="ItemsControl">
+                    <Setter Property="Effect">
+                        <Setter.Value>
+                            <DropShadowEffect Color="#F8A5C2" Opacity="0.12" BlurRadius="10" ShadowDepth="1"/>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </ItemsControl.Style>
+        </ItemsControl>
+    </Grid>
+</UserControl>

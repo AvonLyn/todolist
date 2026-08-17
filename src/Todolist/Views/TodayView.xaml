@@ -1,0 +1,33 @@
+<UserControl x:Class="Todolist.Views.TodayView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:Todolist.Views"
+             xmlns:c="clr-namespace:Todolist.Converters">
+    <UserControl.Resources>
+        <c:DateFormatConverter x:Key="DateFmt"/>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Margin="0,0,0,10" LastChildFill="False">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                <Button Style="{StaticResource GhostButton}" Content="‹" FontSize="16"
+                        Command="{Binding PrevDayCommand}" ToolTip="前一天"/>
+                <TextBlock VerticalAlignment="Center" FontSize="18" FontWeight="Bold" Margin="6,0"
+                           Text="{Binding CurrentDate, Converter={StaticResource DateFmt}}"/>
+                <Button Style="{StaticResource GhostButton}" Content="›" FontSize="16"
+                        Command="{Binding NextDayCommand}" ToolTip="后一天"/>
+                <Button Style="{StaticResource GhostButton}" Content="回到今天"
+                        Command="{Binding GoTodayCommand}" Margin="8,0,0,0"/>
+            </StackPanel>
+            <Button DockPanel.Dock="Right" Style="{StaticResource PillButton}" Content="＋ 新任务"
+                    Command="{Binding AddTaskCommand}"/>
+        </DockPanel>
+
+        <v:TaskListView Grid.Row="1" ItemsSource="{Binding TodayItems}"
+                        EmptyText="这一天还没有任务哦，加一个吧 ♡"/>
+    </Grid>
+</UserControl>

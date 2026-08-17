@@ -1,0 +1,24 @@
+<UserControl x:Class="Todolist.Views.SearchView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:Todolist.Views">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock FontSize="18" FontWeight="Bold" VerticalAlignment="Center">
+                <Run Text="🔍 搜索 "/>
+                <Run Text="{Binding SearchText}" Foreground="{StaticResource PinkDeepBrush}"/>
+            </TextBlock>
+            <TextBlock VerticalAlignment="Center" Margin="10,0,0,0" FontSize="12"
+                       Foreground="{StaticResource TextSoftBrush}"
+                       Text="{Binding SearchResults.Count, StringFormat={}{0} 条结果}"/>
+        </StackPanel>
+
+        <v:TaskListView Grid.Row="1" ItemsSource="{Binding SearchResults}"
+                        EmptyText="没有找到相关任务，换个关键词试试 (｡•́︿•̀｡)"/>
+    </Grid>
+</UserControl>
