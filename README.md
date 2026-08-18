@@ -1,53 +1,49 @@
 # 🌸 Todolist
 
-一个粉蓝白配色的轻量 Windows 桌面待办工具 (◕‿◕)♡
+哈喽～这里是人家给自己写的 Windows 待办小工具 (◕‿◕)♡
 
-单文件 exe、免安装、零依赖 —— 基于 .NET Framework 4.8（Win10 1903+ / Win11 系统自带），下载即用。
+粉粉蓝蓝的那种。单文件 exe，不用安装，也不用装什么运行时（Win10 1903 往后的系统都自带），解压出来双击就能用。
 
 ![主界面](docs/screenshot-main.png)
 
-## 功能
+## 能做什么
 
-- **今日视图**：按日期查看/勾选任务，可前后翻页切换日期
-- **类别页面**：每个类别一个独立页面（如「工作任务」），类别可自定义名称、图标、配色
-- **日历视图**：月历总览，任务落在对应日期格子里，点击日期跳转
-- **任务属性**：日期、类别、标签（可多选，用于筛选）、描述
-- **搜索**：输入标题或**描述中的部分文字**即可关联到任务
-- **标签筛选**：顶部标签 chip，点击即过滤当前列表
-- **桌面悬浮窗** 📌：类 Rainmeter 的置顶小窗，回到桌面就能勾选今天的任务，与主窗口实时同步、位置记忆
-- **系统托盘**：关闭主窗口不退程序，托盘菜单可开关悬浮窗 / 退出
+- 「今天」这一页就是每天要干的事，打勾的时候会有小爱心弹一下，日期可以前后翻
+- 类别可以自己建，名字、图标、颜色随你挑，比如「工作任务」「学习」各一页
+- 日历视图能看到这个月的任务落在哪几天，点格子就跳过去
+- 任务除了标题还能写描述、贴标签，标签在列表顶上点一下就能筛
+- 搜索不只搜标题，描述里出现过的字也能搜到
+- 点标题栏的 📌 可以贴一个小窗在桌面上。它乖乖待在所有窗户底下，绝不挡你干活，回到桌面才冒出来，今天的任务直接在上面打勾就行，位置它会自己记住
+- 关掉主窗口程序不会退，缩在托盘里蹲着，托盘菜单能开关悬浮窗、能退出
 
 ![悬浮窗](docs/screenshot-widget.png)
 
-## 下载与使用
+## 下载
 
-到 [Releases](../../releases) 下载 `Todolist-v1.0.0-win-x64.zip`，解压后双击 `Todolist.exe` 即可。
+去 [Releases](../../releases) 拿 `Todolist-v1.1.0-win-x64.zip`，解压，双击 `Todolist.exe`，就这样。
 
-- 数据保存在 `%APPDATA%\Todolist\`（`tasks.json` / `categories.json` / `settings.json`）
-- 数据文件是人类可读的 JSON（ISO 日期），可直接备份或手工编辑
-- 删除类别不会删任务，任务只会变为「未分类」
+数据放在 `%APPDATA%\Todolist`，是 `tasks.json`、`categories.json`、`settings.json` 三个普普通通的 JSON 文件。想备份就把文件夹复制走，手痒了拿记事本直接改也行。
+删类别不会删任务，任务只会变成「未分类」，所以放心整理。
 
-## 从源码构建
+## 自己构建
 
-需要 .NET 8 SDK（仅构建机需要；生成的 exe 面向 net48，运行机器无需安装任何东西）：
+构建机上要有 .NET 8 SDK（编出来的 exe 面向 net48，跑它的机器什么都不用装）：
 
 ```bash
 dotnet build src/Todolist/Todolist.csproj -c Release
-# 产物：src/Todolist/bin/Release/net48/Todolist.exe（单文件）
+# 产物在 src/Todolist/bin/Release/net48/Todolist.exe
 ```
 
-运行冒烟测试（存储层关键路径 19 项断言）：
+另外还有个冒烟测试，验存储层的关键路径，一共 19 项断言：
 
 ```bash
 dotnet run --project tests/SmokeTests/SmokeTests.csproj
 ```
 
-## 技术栈
+## 碎碎念
 
-- C# / WPF（.NET Framework 4.8，PerMonitorV2 DPI 感知）
-- 零第三方运行时依赖：JSON 序列化使用内置 `DataContractJsonSerializer`，托盘使用 `System.Windows.Forms.NotifyIcon`
-- 手写 XAML 主题：粉 `#F8A5C2` / 浅蓝 `#A5D8FF` / 奶白 `#FFF9FB`
+技术上是 C# + WPF，.NET Framework 4.8，PerMonitorV2 DPI 感知。人家故意一个第三方库都没引：JSON 用框架自带的 `DataContractJsonSerializer`，托盘用 `System.Windows.Forms.NotifyIcon`，主题全是手写的 XAML。配色是粉 `#F8A5C2`、浅蓝 `#A5D8FF`、奶白 `#FFF9FB`，人家挑了很久，可爱吧 ♡
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE)，随便用。
